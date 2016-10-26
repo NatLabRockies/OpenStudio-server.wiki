@@ -1,1 +1,0 @@
-# Getting started with openstuido_meta
