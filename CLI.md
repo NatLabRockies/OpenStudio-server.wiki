@@ -99,15 +99,19 @@ This key defines which region the EC2 servers should be started in. Currently, O
 
 #### Setting Environment Variables
 
-For UNIX/LINUX/POSIX users:
+We recommend only setting these values in a single shell / cmd.exe at a time. To do so type the following commands for each environment variable specified above, substituting the correct environment variable key and value.
+
+For UNIX/LINUX users:
 ```sh
-export TYPE_ENV_VAR_HERE=the-environment-variable-value
+export TYPE_ENV_VAR_KEY_HERE=the-environment-variable-value
 ```
 
 For Windows users:
+```cmd
+set TYPE_ENV_VAR_KEY_HERE=the-environment-variable-value
+```
 
-
-### Using the start_remote Command
+### Defining the Remote Server Configuration
 
 A final piece of input is required to utilize EC2 servers, namely, a specification of which servers to use with which AMIs. A server configuration file is required by the `start_remote` command of the following form:
 
@@ -127,7 +131,15 @@ A final piece of input is required to utilize EC2 servers, namely, a specificati
 
 The `cluster_name` field should not contain spaces or unusual characters, however can largely be set at the users descrection. The `user_id` field is used to determine the instance creater / owner in the AWS EC2 meta-data. The viable values of `server_instance_type` and `worker_instance_type` are defined by Amazon [here](https://aws.amazon.com/ec2/instance-types/) in the server model column. The server should have at least 6 cores and substantial storage. The `worker_node_number` can be set to 0, although this tends to result in long analysis runs. the `aws_tags` field allows for institutional identifiers to be passed through to the AWS EC2 metadata. Finally, the `openstudio_server_version` defines which AMI version of the OpenStudio-Server to use. These are documented [here](http://s3.amazonaws.com//openstudio-resources/server/api/v2/amis.json). Once this JSON file is written to disk, the actual `openstudio_meta start_remote` command can be executed.
 
-You should now be able to use the `openstudio_meta start_remote` functionality.
+### Executing `start_remote`
+
+You should now be able to use the `openstudio_meta start_remote` AWS functionality. The `-s` or `--server_config FILE` argument is used to specify the server configuration JSON file, and the `-p` or `--project DIRECTORY` argument is used to specify where SSH keys and system configuration details should be saved to. The target of the `start_remote` command is `aws`. As such, the command would look like
+
+```sh
+ruby openstudio_meta start_remote -s /path/to/my/server/config.json -p /path/to/a/directory aws
+# or, with substantial logging
+ruby openstudio_meta start_remote -s /path/to/my/server/config.json -p /path/to/a/directory aws --verbose --debug
+```
 
 ## Jobs
 
