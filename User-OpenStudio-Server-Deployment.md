@@ -2,11 +2,11 @@
 
 This document assumes that you have installed the version of the docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template) For details on this process, please refer to the [official docker documentation](https://docs.docker.com/engine/installation/) for your platform.
 
-### Caveat lector
+### Scope
 
-This document will begin by listing the steps to reset your docker environment should unknown errors begin to arise on locally managed hardware platforms. NREL does not have a supported turn-key solution for local deployments of the OpenStudio Server. As such, use of this product on user-owned systems requires the user to possess a moderate level of systems administration expertise. While this document provides steps for managing deployments following a serious failure, the user is responsible for diagnosing the cause of the failure itself utilizing common system and log monitoring tools for their specific platform. The OpenStudio Server is sufficiently extensible as to result in hardware level faults, which can be extremely difficult to diagnose. Should a workflow which faults on user-managed systems complete on AWS, hardware & operating configuration limitations are likely at fault, and are not supported.
+This document is an attempt to list the steps required to reset your docker environment should unknown errors begin to arise on locally managed hardware platforms. NREL does not have a supported turn-key solution for local deployments of the OpenStudio Server. As such, use of this product on user-owned systems requires the user to gain a moderate level of systems administration expertise. While this document is an effort to provide steps for managing deployments following a serious failure, the user is encouraged to gain some familiarity over time with diagnosing causes of failures by utilizing common system and log monitoring tools for their specific platforms. The OpenStudio Server is sufficiently extensible as to result in hardware level faults, which can be extremely difficult to diagnose. Should a workflow which faults on user-managed systems complete on AWS, hardware & operating configuration limitations may likely be at fault, and may not be supported.
 
-The above being said, short of running out of storage space on the device, the challenges faced by the majority of users will be addressed below.
+Besides running out of storage space on the device, the following sections aim at providing help on challenges faced by the majority of users. It is expected that this documentation will be updated and improved over time. Everyone is expected to contribute to this documentation if helpful to the other users.
 
 ### Resetting the docker environment
 First all self-healing deployments must be stopped by terminating all stacks and services, which will allow exiting swarm mode.
@@ -35,7 +35,7 @@ $ docker swarm leave -f
 Node left the swarm.
 ```
 
-Next, remove all local artefacts, beginning with containers, followed by volumes, and ending with images.
+Next, remove all local artifacts, beginning with containers, followed by volumes, and ending with images.
 
 ```sh
 $ docker ps -a
