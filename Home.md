@@ -17,7 +17,7 @@ To begin using the CLI, please see the [[getting-started|CLI#getting-started]] s
 
 ## User deployment of the OpenStudio Server via docker
 
-Using the OpenStudio Server on personal or enterprise hardware requires that the user have a moderate background in configuring the computing resources in question. See the [[caveat|User-OpenStudio-Server-Deployment#caveat-lector]] section of the wiki for more details. Generally speaking, the actions required when managing a user deployment are:
+Using the OpenStudio Server on personal or enterprise hardware requires that the user have a moderate background in configuring the computing resources in question. See the [[scope|User-OpenStudio-Server-Deployment#scope]] section of the wiki for more details. Generally speaking, the actions required when managing a user deployment are:
 * [[configuring and deploying|User-OpenStudio-Server-Deployment#creating-the-docker-deployment]] the server after installing docker and cloning the openstudio-server repository
 * [[redeploying|User-OpenStudio-Server-Deployment#sample-script-for-restarting-the-openstudio-server]] the server should it begin to behave abnormally
 * [[resetting the docker environment|User-OpenStudio-Server-Deployment#resetting-the-docker-environment]] should a redeployment fail to resolve issues
