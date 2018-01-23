@@ -166,7 +166,7 @@ zetf796y6i62        osserver_web-background   replicated          1/1           
 wrl081fndoxl        osserver_worker           replicated          1/1                 127.0.0.1:5000/openstudio-server:latest
 tmbrl9pug5cs        registry                  replicated          1/1                 registry:2.6                              *:5000->5000/tcp
 
-$ while ( nc -zv $internalip 80 3>&1 1>&2- 2>&3- ) | awk -F ":" '$3 != " Connection refused" {exit 1}'; do sleep 5; done
+$ while ( nc -zv 127.0.0.1 80 3>&1 1>&2- 2>&3- ) | awk -F ":" '$3 != " Connection refused" {exit 1}'; do sleep 5; done
 
 $ docker service scale osserver_worker=42
 osserver_worker scaled to 42
