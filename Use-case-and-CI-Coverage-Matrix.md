@@ -3,6 +3,7 @@ TODO
 * additional details:
   * how compiled into PAT (including ENV config)
 * CI "integration" vs "unit" tests 
+* Add OpenStudio Analysis Spreadsheet use case
 
   
 | Use Case | Platform | related Rails environment(s) | CI Coverage | Notes |
