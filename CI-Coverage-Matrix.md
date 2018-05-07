@@ -11,6 +11,6 @@ TODO
 | PAT local server | Windows | | | | ? test | Appveyor | |
 | PAT local server | Windows | | | | ? test | Appveyor | |
 | Docker | AWS | | docker-test (per docker-compose.yml env variable) | | CircleCI - (!!) this does not appear to test Resque / Docker integration | |
-| Docker | HPC | | docker-test (per docker-compose.yml env variable) | | CircleCI - (!!) this does not appear to test Resque / Docker integration | |
+| Docker | HPC | |  | |  | |
  
 
