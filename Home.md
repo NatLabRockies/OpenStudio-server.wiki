@@ -1,6 +1,6 @@
 # OpenStudio Server Wiki
 
-This wiki should cover (primarily) four topics: legacy vagrant based AMI generation, docker based deployment (multi-platform), CLI use (via [/bin/openstuido-meta](https://github.com/NREL/OpenStudio-server/blob/dockerize/bin/openstudio_meta)) and the server API. These sections will be added over time.
+This wiki should cover (primarily) four topics: legacy vagrant based AMI generation, docker based deployment (multi-platform), CLI use (via [/bin/openstuido-meta](https://github.com/NREL/OpenStudio-server/blob/develop/bin/openstudio_meta)) and the server API. These sections will be added over time.
 
 ## CLI Use
 
