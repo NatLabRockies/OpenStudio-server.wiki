@@ -1,3 +1,5 @@
+*Release 2.6.2 includes breaking changes to how Datapoint Scripts are run.  See [Initialize and Finalize Scripts for Analyses and Data Points](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points)*
+
 ## Datapoint Initialization & Finalization Scripts
 
 To enable complex workflows for adavaced use cases, datapoint initialization and finalization scripts exist to provide non-ruby hooks into the simulation context of OpenStudio Server. These scripts can be defined and uploaded in an anlysis using PAT. They function by running inside of the worker container before or after each and every datapoint (simulation workflow) is executed. These scripts should be written in in bash, however they can invoke a ruby script. They can be provided with arguments through the PAT application, which are provided to the scripts as standard `ARGV` inputs.
