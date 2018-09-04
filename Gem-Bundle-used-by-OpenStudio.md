@@ -1,0 +1,3 @@
+As of OSS Release 2.6.2, OpenStudio models are run via the CLI with bundled Ruby gems that are independent of the OSS Gemfile.  By default, this will be the gems/versions defined in the OpenStudio Ruby Gemfile.lock file, but they can be updated using a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points).
+
+*add example script here*
