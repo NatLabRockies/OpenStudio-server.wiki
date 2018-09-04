@@ -1,4 +1,3 @@
-*Release 2.6.2 includes breaking changes to how Datapoint Scripts are run.  See [Initialize and Finalize Scripts for Analyses and Data Points](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points)*
 
 ## Datapoint Initialization & Finalization Scripts
 
