@@ -2,7 +2,7 @@ OpenStudio Server Release 2.6.2 introduces separation between the gem bundles us
 
 If you need to load a gem that is not included with OpenStudio out of the box, and OpenStudio Server is running in a Docker environment, you can modify the OpenStudio bundle using a using a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points).  
 
-Below is the example code to change a single gem in the OpenStudio Gemfile and re-install the bundle.  To run this via initialize script, you would upload the below file as a resource file, and add an initialize.sh file containing the line `<path to resource files>/update_bundle.sh 'openstudio-standards' 'NREL/openstudio-standards' 'PNNL'`
+Below is the example code to change a single gem in the OpenStudio Gemfile and re-install the bundle.  The arguments could be passed in via the arguments input in PAT.
 ````
 #!/usr/bin/env sh
 
