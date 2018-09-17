@@ -1,4 +1,4 @@
-OpenStudio Server Release 2.6.2 introduces separation between the gem bundles used by OpenStudio Server and OpenStudio. By default, OpenStudio will run using the bundle described in the OpenStudio Ruby/Gemfile.lock file.  
+OpenStudio Server Release 2.6.2 introduces separation between the gem bundles used by OpenStudio Server and OpenStudio. By default, OpenStudio will run using the bundle that ships with OpenStudio, as described in the OpenStudio Ruby/Gemfile.lock file.  
 
 If you need to load a gem that is not included with OpenStudio out of the box, and OpenStudio Server is running in a Docker environment, you can modify the OpenStudio bundle using a using a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points).  
 
