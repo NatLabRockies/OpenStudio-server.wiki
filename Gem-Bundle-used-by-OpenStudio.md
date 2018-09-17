@@ -1,7 +1,8 @@
-As of OSS Release 2.6.2, OpenStudio models are run via the CLI with bundled Ruby gems that are independent of the OSS Gemfile.  By default, this will be the gems/versions defined in the OpenStudio Ruby Gemfile.lock file, but they can be updated using a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points).  
+OpenStudio Server Release 2.6.2 introduces separation between the gem bundles used by OpenStudio Server and OpenStudio. By default, OpenStudio will run using the bundle described in the OpenStudio Ruby/Gemfile.lock file.  
 
-Example code to change the gems used by OpenStudio.
+If you need to load a gem that is not included with OpenStudio out of the box, and OpenStudio Server is running in a Docker environment, you can modify the OpenStudio bundle using a using a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Initialize-and-Finalize-Scripts-for-Analyses-and-Data-Points).  
 
+Below is the example code to change a single gem in the OpenStudio Gemfile and re-install the bundle.  
 ````
 #!/usr/bin/env sh
 
@@ -14,6 +15,8 @@ echo $0
 
 # First check if there is a file that
 # indicates the gem has already been updated.
+# We only need to update the bundle once / worker,
+# not every time a data point is initialized.
 GEMFILEUPDATE="/var/oscli/analysis_$SCRIPT_ANALYSIS_ID.lock"
 if [ -e $GEMFILEUPDATE ]
 then
@@ -21,11 +24,12 @@ then
     exit
 fi
 
-# Gemfile for the server
+# Gemfile for OpenStudio
 GEMFILE='/var/oscli/Gemfile'
 GEMFILEDIR='/var/oscli'
 
-# Replace this:
+# Update gem definition in OpenStudio Gemfile
+# Replace:
 # gem 'openstudio-standards', '= 0.1.15'
 OLDGEM="gem '$1'"
 echo "***Replacing gem:"
