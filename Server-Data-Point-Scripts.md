@@ -1,15 +1,35 @@
 
 ## Datapoint Initialization & Finalization Scripts
 
-To enable complex workflows for adavaced use cases, datapoint initialization and finalization scripts exist to provide non-ruby hooks into the simulation context of OpenStudio Server. These scripts can be defined and uploaded in an anlysis using PAT. They function by running inside of the worker container before or after each and every datapoint (simulation workflow) is executed. These scripts should be written in in bash, however they can invoke a ruby script. They can be provided with arguments through the PAT application, which are provided to the scripts as standard `ARGV` inputs.
+To enable complex workflows for adavanced use cases, data point initialization and finalization scripts exist to provide non-Ruby hooks into the simulation context of OpenStudio Server. These scripts can be defined and uploaded for an analysis using PAT. They function by running inside of the worker container before or after each and every data point (simulation workflow) is executed. These scripts should be written in bash and can run any commands available on the system, including calls to Ruby. They can be provided with arguments as standard `ARGV` inputs.
+
+### PAT
+The PAT interface supports upload of up to one each of initialize and finalize bash scripts per data point and per analysis.  It supports an "additional files" upload for any supplementary scripts that are called by initialize.sh 
 
 ### Execution context
 
-Datapoint initialization and finalizations scripts will be unziped on worker containers to `/mnt/openstudio/analysis_<ANALYSIS_UUID>/scripts/datapoint/<(initialize|finalize).sh`. Additional files can be included in   `/mnt/openstudio/analysis_<ANALYSIS_UUID>/scripts/lib/`and called by initialize or finalize scripts.  Note that this file structure changed with release 2.6.2.  For earlier releases, see [Older Releases](#older-releases).
+Datapoint initialization and finalizations scripts will be unziped on worker containers to `/mnt/openstudio/analysis_<ANALYSIS_UUID>/scripts/datapoint/<(initialize|finalize).sh`. Additional files can be included in   `/mnt/openstudio/analysis_<ANALYSIS_UUID>/scripts/lib/`and called by initialize or finalize scripts.  Note that this file structure changed with release 2.6.2.  For earlier releases, see [Older Releases](#older-releases).  The same directory may optionally include the files `initialize.args` and `finalize.args`.  These files contain json array of arguments to pass to the corresponding script.  Resulting project structure:
 
-As an example, for an analysis with the UUID `7cc755d5-83f7-4a64-92b3-abc7cb0d3294` the worker initialization script  would live at `/mnt/openstudio/analysis_7cc755d5-83f7-4a64-92b3-abc7cb0d3294/scripts/datapoint/finalize.sh` and might include a line to execute `/mnt/openstudio/analysis_7cc755d5-83f7-4a64-92b3-abc7cb0d3294/scripts/lib/my_custom_code.rb`.  All datapoint initialization/finalization scripts must complete within 4 hours, or they will be deemed unresponsive, and exited by the invoking process.
+````
+/measures/<files>
+/lib/<uploaded included files>
+/seeds/<files>
+/weather/<files>
+/scripts/(analysis|data_point)/(initialize|finalize).sh
+/scripts/(analysis|data_point)/(initialize|finalize).args
 
-Datapoint initialization scripts are run after it has been guaranteed that the process for downloading the `analysis.zip` and `analysis.json` files from the web container onto the worker container and unzipping the `analysis.zip` file is completed - see the end of the `initialize_worker` method in `run_simulate_data_point.rb`. Datapoint finalization scripts are run after the simulation has completed, regardless of the success of the simulation. If the simulation completes sucessfully, however the datapoint finalization script fails to return exit code 0, then the datapoint will be marked as errored. See approxamitly 50 lines before the end of the `perform` method for more details.
+
+````
+
+As an example, for an analysis with the UUID `7cc755d5-83f7-4a64-92b3-abc7cb0d3294` the data point finalize script  would live at `/mnt/openstudio/analysis_7cc755d5-83f7-4a64-92b3-abc7cb0d3294/scripts/datapoint/finalize.sh`. If the file `/mnt/openstudio/analysis_7cc755d5-83f7-4a64-92b3-abc7cb0d3294/scripts/datapoint/finalize.args` is present and contains the array `["openstudio-standards", "NREL/openstudio-standards", "custom-branch"]`, then the following will be called after the simulation has completes:
+
+````
+./mnt/openstudio/analysis_7cc755d5-83f7-4a64-92b3-abc7cb0d3294/scripts/datapoint/finalize.sh "openstudio-standards" "NREL/openstudio-standards" "custom_branch"
+````
+
+As of 2.6.2, initialization/finalization scripts are allowed 4 hours before timing out.  For earlier releases, see [Older Releases](#older-releases).
+
+Datapoint initialize scripts are run after it has been guaranteed that the process for downloading the `analysis.zip` and `analysis.json` files from the web container onto the worker container and unzipping the `analysis.zip` file is completed - see the end of the `initialize_worker` method in `run_simulate_data_point.rb`. Datapoint finalize scripts are run after the simulation has completed, regardless of the success of the simulation. If the simulation completes sucessfully, however the datapoint finalization script fails to return exit code 0, then the datapoint will be marked as errored. See approxamitly 50 lines before the end of the `perform` method for more details.
 
 In both initialization and finalization scripts, the same method, `run_file`, is used for execution of the script. This method writes the script log to the run directory of the datapoint, and provides the arguments defined in PAT to the script on invocation. Only two environment variables are provided to the script, `SCRIPT_ANALYSIS_ID` and `SCRIPT_DATA_POINT_ID`, which contain the analysis UUID and datapoint UUID of the simulation. The script invokation is then inoked using ruby's `spawn` command. If you would like an additional environment variable added to the script execution environment, please open a feature issue with your request and rational. 
 
