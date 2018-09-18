@@ -1,3 +1,4 @@
+This functionality is available only for Rails environments for which `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio is run via Docker.
 
 ## Datapoint Initialization & Finalization Scripts
 
