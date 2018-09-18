@@ -1,1 +1,0 @@
-For OSS versions < 2/6/2, see [older version](https://github.com/NREL/OpenStudio-server/wiki/Server-Datapoint-Scripts-(prior-to-2.6.2)) of this page.
