@@ -22,7 +22,7 @@ Swarm initialized: current node (ud4ke0ytm8w9odxmj95a0meqs) is now a manager.
 
 6. Deploy the stack
 ```sh
-$ docker stack deploy osserver --compose-file=$HOME/docker-compose.deploy.yml
+$ docker stack deploy osserver --compose-file=$HOME/docker-compose.yml
 Creating service osserver_worker
 Creating service osserver_rserve
 Creating service osserver_db
@@ -41,11 +41,11 @@ i067gzxmrnde        osserver_web              replicated          0/1           
 fxt4x9haeamd        osserver_web-background   replicated          0/1                 nrel/openstudio-server:latest
 xbk3bw4iaakc        osserver_worker           replicated          0/1                 nrel/openstudio-server:latest
 ````
-8. Wait until web application is responding on port 80 and then scale workers
+8. Wait until web application is responding on port 80 and then scale workers.  
 ````sh
 $ while ( nc -zv 127.0.0.1 80 3>&1 1>&2- 2>&3- ) | awk -F ":" '$3 != " Connection refused" {exit 1}'; do sleep 5; done
 
-$ docker service scale osserver_worker=42
+$ docker service scale osserver_worker=$AWS_OS_SERVER_NUMBER_OF_WORKERS
 osserver_worker scaled to 42
 ````
 
