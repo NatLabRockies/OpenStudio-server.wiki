@@ -2,7 +2,7 @@ OpenStudio Server can be deployed to machines running Docker.
 
 1. Ensure that your target machine is running the versions of Docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template).
 
-1. Create docker-compose.yml on target machine.  The below assumes it has been created at `$HOME/docker-compose.yml`. This should be created by copying [docker-compose.aws.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker/deployment/docker-compose.aws.yml) and updating all image names to match [docker-compose.deploy.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker-compose.deploy.yml).  To specify a specific version of OpenStudio Server, update the `:latest` tag to appropriate version.  For example `image: nrel/openstudio-server:2.7.0`.
+1. Create docker-compose.yml on target machine.  This defines the Docker stack to deploy. These instructions assume the file is present at `$HOME/docker-compose.yml`. The file should be created by copying [docker-compose.aws.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker/deployment/docker-compose.aws.yml) and updating all image names to match [docker-compose.deploy.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker-compose.deploy.yml).  To specify a specific version of OpenStudio Server, update the `:latest` tag to appropriate version.  For example `image: nrel/openstudio-server:2.7.0`.
 
 1. log in to the target machine.
 
