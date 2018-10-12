@@ -59,7 +59,17 @@ $ while ( nc -zv 127.0.0.1 80 3>&1 1>&2- 2>&3- ) | awk -F ":" '$3 != " Connectio
 $ docker service scale osserver_worker=$AWS_OS_SERVER_NUMBER_OF_WORKERS
 osserver_worker scaled to 42
 ````
-
+All set!  When you are done, remove the stack:
+````sh
+$ docker stack rm osserver
+Removing service osserver_db
+Removing service osserver_queue
+Removing service osserver_rserve
+Removing service osserver_web
+Removing service osserver_web-background
+Removing service osserver_worker
+Removing network osserver_default
+````
 
 
 ### Resetting the docker environment
