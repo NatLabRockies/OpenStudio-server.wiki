@@ -9,7 +9,7 @@ This document is an attempt to list the steps required to reset your docker envi
 Besides running out of storage space on the device, the following sections aim at providing help on challenges faced by the majority of users. It is expected that this documentation will be updated and improved over time. Everyone is expected to contribute to this documentation if helpful to the other users.
 
 ### Deploying with Docker
-See (Deploying Docker Stack)[https://github.com/NREL/OpenStudio-server/wiki/Deploying-Docker-stack]
+See [Deploying Docker Stack](https://github.com/NREL/OpenStudio-server/wiki/Deploying-Docker-stack)
 
 
 ### Resetting the docker environment
