@@ -12,7 +12,7 @@ $ docker swarm init
 Swarm initialized: current node (ud4ke0ytm8w9odxmj95a0meqs) is now a manager.
 <remainder omitted>
 ```
-1. Set the key deployment variables according to 
+5. Set the key deployment variables according to 
  * `AWS_MAX_REQUESTS`: round((number_of_cpus + 10) * 1.2)
  * `AWS_MONGO_CORES`: ceil(number_of_cpus / 64)
  * `AWS_WEB_CORES`: ceil(number_of_cpus / 32)
@@ -20,7 +20,7 @@ Swarm initialized: current node (ud4ke0ytm8w9odxmj95a0meqs) is now a manager.
  * `AWS_REX_MEM`: 512 * MAX_POOL
  * `OS_SERVER_NUMBER_OF_WORKERS`: number_of_cpus - WEB_CORES - MONGO_CORES - 3
 
-1. Deploy the stack
+6. Deploy the stack
 ```sh
 $ docker stack deploy osserver --compose-file=$HOME/docker-compose.deploy.yml
 Creating service osserver_worker
@@ -29,12 +29,13 @@ Creating service osserver_db
 Creating service osserver_web
 Creating service osserver_web-background
 ````
-1. Confirm that stack is running:
+7. Confirm that stack is running:
 ````sh
 $ docker service ls
 ... add output here
 ````
-1. Wait until web application is responding on port 80 and then scale workers
+8. Wait until web application is responding on port 80 and then scale workers
+````sh
 $ while ( nc -zv 127.0.0.1 80 3>&1 1>&2- 2>&3- ) | awk -F ":" '$3 != " Connection refused" {exit 1}'; do sleep 5; done
 
 $ docker service scale osserver_worker=42
