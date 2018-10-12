@@ -28,11 +28,18 @@ Creating service osserver_rserve
 Creating service osserver_db
 Creating service osserver_web
 Creating service osserver_web-background
+Creating service osserver_queue
 ````
 7. Confirm that stack is running:
 ````sh
 $ docker service ls
-... add output here
+ID                  NAME                      MODE                REPLICAS            IMAGE                           PORTS
+ubq7vw1ikcuj        osserver_db               replicated          1/1                 mongo:3.4.10                    *:27017->27017/tcp
+i3mw78ht7ao1        osserver_queue            replicated          1/1                 redis:4.0.6                     *:6379->6379/tcp
+fx0cz4rogbdn        osserver_rserve           replicated          0/1                 nrel/openstudio-rserve:latest
+i067gzxmrnde        osserver_web              replicated          0/1                 nrel/openstudio-server:latest   *:80->80/tcp, *:443->443/tcp
+fxt4x9haeamd        osserver_web-background   replicated          0/1                 nrel/openstudio-server:latest
+xbk3bw4iaakc        osserver_worker           replicated          0/1                 nrel/openstudio-server:latest
 ````
 8. Wait until web application is responding on port 80 and then scale workers
 ````sh
