@@ -8,7 +8,7 @@ Publishing of release AMIs is performed via Jenkins:
 # Custom AMIs
 Custom AMIs are published as one-offs to support ad hoc feature requests, bug fixes, and testing that falls outside of our standard release and testing workflow.
 
-## No custom Docker images required
+## Modification to base AMI (no changes required to Docker image)
 
 1) Create a branch.  This branch will eventually be discarded. TODO: determine protocol for how long branch should be kept.
 2) Commit modification to files. Note that changes to many of these files would require a custom openstudio-server Docker image.
@@ -18,7 +18,13 @@ Custom AMIs are published as one-offs to support ad hoc feature requests, bug fi
 6) Log in to the Jenkins dashboard.  This is restricted to the core development team.  Drill down to OpenStudio-server and your branch.  Click the 'You Ready' box when it looks partially complete and 'Yes' to publish the AMI.
 7) Once the ami is published, it should be appended to the list available on [S3](https://s3.amazonaws.com/openstudio-resources/server/api/v3/amis.json)
 
-## Custom Docker images required
+## Build using custom Docker image
 In many cases, changes to core OpenStudio Server code will require a custom OpenStudio Server Docker image to be published.
-[TODO document steps]
+
+1) Follow [guide](https://github.com/NREL/OpenStudio-server/wiki/Developer-Guide:-Building-and-Publishing-Docker-images) to publish custom Docker image.
+2) Modify Jenkinsfile to allow AMI publishing from your new branch by replacing "master" with your branch name in stage 'You Ready?' and stage 'Build AMI'.
+3) Ensure that [version.rb](https://github.com/NREL/OpenStudio-server/blob/develop/server/app/lib/openstudio_server/version.rb) version and extention correspond to Docker image tagged in step 1.
+4) Log in to the Jenkins dashboard.  This is restricted to the core development team.  Drill down to OpenStudio-server and your branch.  Click the 'You Ready' box when it looks partially complete and 'Yes' to publish the AMI.
+5) Once the ami is published, it should be appended to the list available on [S3](https://s3.amazonaws.com/openstudio-resources/server/api/v3/amis.json)
+
 
