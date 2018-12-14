@@ -1,3 +1,5 @@
+*First note that ALL AMIs are visible to ALL users via a dropdown in PAT.  Please be thoughtful about what you publish.*
+
 # Release AMIs
 Publishing of release AMIs is performed via Jenkins:
 1) Merge release code into master
@@ -12,8 +14,9 @@ Custom AMIs are published as one-offs to support ad hoc feature requests, bug fi
 2) Commit modification to files. Note that changes to many of these files would require a custom openstudio-server Docker image.
 3) Modify Jenkinsfile to allow AMI publishing from your new branch by replacing "master" with your branch name in stage 'You Ready?' and stage 'Build AMI'.  
 4) update [version.rb](https://github.com/NREL/OpenStudio-server/blob/develop/server/app/lib/openstudio_server/version.rb) to populate a representative value for VERSION_EXT.  By convention we append a zero-indexed version number that can be incremented.  For example: '-largescale0'
-5) Log in to the Jenkins dashboard.  This is restricted to the core development team.  Drill down to OpenStudio-server and your branch.  Click the 'You Ready' box when it looks partially complete and 'Yes' to publish the AMI.
-6) Once the ami is published, it should be appended to the list available on [S3](https://s3.amazonaws.com/openstudio-resources/server/api/v3/amis.json)
+5) Modify [`defaults['dockertag_ext']`](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/build_deploy_ami.py#L148) to be empty.  The AMI will be built with the main Docker image for this OSS version rather than looking for one that was published specifically for this version + version_ext combination. 
+6) Log in to the Jenkins dashboard.  This is restricted to the core development team.  Drill down to OpenStudio-server and your branch.  Click the 'You Ready' box when it looks partially complete and 'Yes' to publish the AMI.
+7) Once the ami is published, it should be appended to the list available on [S3](https://s3.amazonaws.com/openstudio-resources/server/api/v3/amis.json)
 
 ## Custom Docker images required
 In many cases, changes to core OpenStudio Server code will require a custom OpenStudio Server Docker image to be published.
