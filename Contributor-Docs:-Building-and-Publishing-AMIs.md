@@ -23,7 +23,7 @@ Custom AMIs are published as one-offs to support ad hoc feature requests, bug fi
 ## Build using custom Docker image
 In many cases, changes to core OpenStudio Server code will require a custom OpenStudio Server Docker image to be published.
 
-1) Follow [guide](https://github.com/NREL/OpenStudio-server/wiki/Developer-Guide:-Building-and-Publishing-Docker-images) to publish custom Docker image.
+1) Follow [guide](https://github.com/NREL/OpenStudio-server/wiki/Contributor-Docs:-Building-and-Publishing-Docker-images) to publish custom Docker image.
 2) Modify Jenkinsfile to allow AMI publishing from your new branch by replacing "master" with your branch name in stage 'You Ready?' and stage 'Build AMI'.
 3) Ensure that [version.rb](https://github.com/NREL/OpenStudio-server/blob/develop/server/app/lib/openstudio_server/version.rb) version and extention correspond to Docker image tagged in step 1.
 4) Log in to the Jenkins dashboard.  This is restricted to the core development team.  Drill down to OpenStudio-server and your branch.  Click the 'You Ready' box when it looks partially complete and 'Yes' to publish the AMI.
