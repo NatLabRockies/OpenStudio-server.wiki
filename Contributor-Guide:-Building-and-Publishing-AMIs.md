@@ -1,4 +1,6 @@
-*First note that ALL AMIs are visible to ALL users via a dropdown in PAT.  Please be thoughtful about what you publish.*
+**Note that currently, ALL AMIs will be visible to ALL users via a dropdown in PAT.  Please be thoughtful about what you publish.**
+
+AMI publishing is performed via Jenkins.  Access to Jenkins is restricted to OpenStudio Server core contributors.
 
 # Release AMIs
 Publishing of release AMIs is performed via Jenkins:
