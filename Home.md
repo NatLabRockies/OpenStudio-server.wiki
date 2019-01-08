@@ -1,25 +1,26 @@
-# OpenStudio Server Wiki
+## Introduction
+[todo] OpenStudio Server is a web application and distributed computing tool that provides: 
 
-This wiki should cover (primarily) four topics: legacy vagrant based AMI generation, docker based deployment (multi-platform), CLI use (via [/bin/openstuido-meta](https://github.com/NREL/OpenStudio-server/blob/develop/bin/openstudio_meta)) and the server API. These sections will be added over time.
+1. Mechanism to run OpenStudio simulations in the cloud using Amazon Machine Images
+1. Algorithms to support Parametric Analysis [todo ]
+1. Option for Docker-based deployment wherever Docker is supported.  **This option is only recommended for teams that are comfortable using Docker, Linux shell scripting, and the basics of a web application stack.**
 
-## CLI Use
+## Support and Intended Usage
+Support for OpenStudio Server is only available when it is deployed and run according to intended usage, as detailed below. To report an issue that you are experiencing with supported OpenStudio Server usage, please refer to our [todo add link] contribution guide.
 
-The CLI is primarily used for three actions against two sets of targets. The actions are:
-* start an openstudio-server instance
-* stop an openstudio-server instance
-* submit / run an analysis on an openstudio-server instance
+#### Intended Usage: Deployment
+There are three supported ways to run OpenStudio Server:
+1. Locally:  PAT comes bundled with a local OpenStudio Server instance.  This can run small-scale [todo, add scale details] analyses on the machine where PAT is installed.  
+2. Remotely on AWS using an AMI available via the PAT dropdown, or
+3. Remotely on dedicated hardware as a Docker stack [todo add links]
 
-while the targets are:
-* local (on the local computer's metal, not containerized or via a VM)
-* remote (on a hosted server, potentially managed / provided by a third party)
 
-To begin using the CLI, please see the [[getting-started|CLI#getting-started]] section of the CLI wiki. For help starting / stopping the server against local targets please see the [[local|CLI#local]] section, and for remote targets please see the [[remote|CLI#remote]] section. For details on submitting jobs / analyses, please refer to the [[jobs|CLI#jobs]] section.
+#### Intended Usage: Scale
+[todo revise]
+OpenStudio Server is recommended for analyses that include fewer than 150,000 simulations.  (team: discuss number).  A simulation is a single OpenStudio model. Note that a single Parametric Analysis may run many simulations. OpenStudio Server is not optimized to scale beyond 150,000 simulations....
 
-## User deployment of the OpenStudio Server via docker
+#### Intended Usage: Algorithmic vs Batch Jobs
+[todo nick fill in]
 
-Using the OpenStudio Server on personal or enterprise hardware requires that the user have a moderate background in configuring the computing resources in question. See the [[scope|User-OpenStudio-Server-Deployment#scope]] section of the wiki for more details. Generally speaking, the actions required when managing a user deployment are:
-* [[configuring and deploying|User-OpenStudio-Server-Deployment#creating-the-docker-deployment]] the server after installing docker and cloning the openstudio-server repository
-* [[redeploying|User-OpenStudio-Server-Deployment#sample-script-for-restarting-the-openstudio-server]] the server should it begin to behave abnormally
-* [[resetting the docker environment|User-OpenStudio-Server-Deployment#resetting-the-docker-environment]] should a redeployment fail to resolve issues
-
-Should issues persist after attempting the above, please file an issue in the openstudio-server repository.
+### Table of Contents:
+[todo add this?]
