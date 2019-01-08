@@ -3,7 +3,7 @@
 AMI publishing is performed via Jenkins.  Access to Jenkins is restricted to OpenStudio Server core contributors.
 
 # Release AMIs
-Publishing of release AMIs is performed via Jenkins:
+To publish an AMI corresponding to an official OpenStudio Server release:
 1) Merge release code into master
 2) Visit the master branch of OpenStudio-server in Jenkins and click 'You Ready?' and 'Yes'.  The new AMI will be appended to the list available on [S3](https://s3.amazonaws.com/openstudio-resources/server/api/v3/amis.json).  Note that the AMI name is determined by the combination of VERSION and VERSION_EXT in [version.rb](https://github.com/NREL/OpenStudio-server/blob/develop/server/app/lib/openstudio_server/version.rb) and republishing for each unique AMI name is not allowed without manual removal of the existing AMI.  Please use the VERSION_EXT for pre-release versions according to conventions -alpha#, -beta# or -rc#, where # is an incrementing integer beginning with 0.  For example: '-rc0', '-rc1', etc.
 
