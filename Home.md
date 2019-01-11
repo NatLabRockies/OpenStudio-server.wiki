@@ -1,26 +1,20 @@
 ## Introduction
-[todo] OpenStudio Server is a web application and distributed computing tool that provides: 
+OpenStudio Server is a web application and distributed computing tool intended to make parametric analysis of building energy models accessible to engineers via [OpenStudio PAT](http://nrel.github.io/OpenStudio-user-documentation/reference/parametric_studies/) GUI and an administrative web dashboard. OpenStudio Server analyses are defined by PAT projects.  Each analysis may include many OpenStudio simulations, as determined by project configuration.
 
-1. Mechanism to run OpenStudio simulations in the cloud using Amazon Machine Images
-1. Algorithms to support Parametric Analysis [todo ]
-1. Option for Docker-based deployment wherever Docker is supported.  **This option is only recommended for teams that are comfortable using Docker, Linux shell scripting, and the basics of a web application stack.**
 
 ## Support and Intended Usage
-Support for OpenStudio Server is only available when it is deployed and run according to intended usage, as detailed below. To report an issue that you are experiencing with supported OpenStudio Server usage, please refer to our [todo add link] contribution guide.
+Support for OpenStudio Server is only available when it is deployed and run according to intended usage, as detailed below. To report an issue that you are experiencing with supported OpenStudio Server usage, please refer to our [Contribution Guide](https://github.com/NREL/OpenStudio-server/blob/develop/CONTRIBUTING.md).
 
 #### Intended Usage: Deployment
 There are three supported ways to run OpenStudio Server:
 1. Locally:  PAT comes bundled with a local OpenStudio Server instance.  This can run small-scale [todo, add scale details] analyses on the machine where PAT is installed.  
-2. Remotely on AWS using an AMI available via the PAT dropdown, or
-3. Remotely on dedicated hardware as a Docker stack [todo add links]
-
+2. Remotely on AWS using an Amazon Machine Image available via a drop down in the PAT UI, or
+3. Remotely on dedicated hardware as a Docker stack. **This option is only recommended for teams that are comfortable using Docker, Linux shell scripting, and the basics of a web application stack.**
 
 #### Intended Usage: Scale
-[todo revise]
-OpenStudio Server is recommended for analyses that include fewer than 150,000 simulations.  (team: discuss number).  A simulation is a single OpenStudio model. Note that a single Parametric Analysis may run many simulations. OpenStudio Server is not optimized to scale beyond 150,000 simulations....
+[todo - ry edit]
+OpenStudio Server is recommended for analyses that run fewer than 150,000 OpenStudio simulations. The application stack has been optimized for small- to medium-scale parametric analyses managed via PAT and with results browseable via the included web server.  Larger analyses may benefit from an alternate stack.
 
 #### Intended Usage: Algorithmic vs Batch Jobs
-[todo nick fill in]
-
-### Table of Contents:
-[todo add this?]
+[todo - nick edit]
+OpenStudio Server is intended first and foremost to support algorithmic analysis of models.  While it supports batch processing of up to 150,000 models, this is not the primary purpose of the tool.
