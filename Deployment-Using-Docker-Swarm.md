@@ -1,19 +1,16 @@
-# Configuring and resetting user docker deployments
+# Prerequisites 
 
-This document assumes that you have installed the version of the docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template) For details on this process, please refer to the [official docker documentation](https://docs.docker.com/engine/installation/) for your platform.
+This document assumes that you have installed the version of the docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template) For details on this process, please refer to the [official docker documentation](https://docs.docker.com/engine/installation/) for your platform.  
 
-### Scope
+Docker-based deployment is only recommended for teams that have general understanding of web application stacks and specific expertise running Docker, debugging Docker Swarm, and administering Linux systems.  The OpenStudio Server team is not able to provide foundational support related to these and will only respond to issues that are specific to OpenStudio Server and reported according to our [Contribution Guide](https://github.com/NREL/OpenStudio-server/blob/develop/CONTRIBUTING.md). 
 
-This document is an attempt to list the steps required to reset your docker environment should unknown errors begin to arise on locally managed hardware platforms. NREL does not have a supported turn-key solution for local deployments of the OpenStudio Server. As such, use of this product on user-owned systems requires the user to gain a moderate level of systems administration expertise. While this document is an effort to provide steps for managing deployments following a serious failure, the user is encouraged to gain some familiarity over time with diagnosing causes of failures by utilizing common system and log monitoring tools for their specific platforms. The OpenStudio Server is sufficiently extensible as to result in hardware level faults, which can be extremely difficult to diagnose. Should a workflow which faults on user-managed systems complete on AWS, hardware & operating configuration limitations may likely be at fault, and may not be supported.
-
-Besides running out of storage space on the device, the following sections aim at providing help on challenges faced by the majority of users. It is expected that this documentation will be updated and improved over time. Everyone is expected to contribute to this documentation if helpful to the other users.
-
-### Deploying with Docker
+ 
+### Deploying with Docker Swarm
 OpenStudio Server can be deployed to machines running Docker.
 
 1. Ensure that your target machine is running the versions of Docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template).
 
-1. Create docker-compose.yml on target machine.  This defines the Docker stack to deploy. These instructions assume the file is present at `$HOME/docker-compose.yml`. The file should be created by copying [docker-compose.aws.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker/deployment/docker-compose.aws.yml) and updating all image names to match [docker-compose.deploy.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker-compose.deploy.yml).  To specify a specific version of OpenStudio Server, update the `:latest` tag to appropriate version.  For example `image: nrel/openstudio-server:2.7.0`.
+1. Create docker-compose.yml on target machine.  This defines the Docker stack to deploy. These instructions assume the file is present at `$HOME/docker-compose.yml`. The file should be created by copying [docker-compose.aws.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker/deployment/docker-compose.aws.yml) and updating all image names to match [docker-compose.deploy.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker-compose.deploy.yml).  To use a specific version of OpenStudio Server, update the `:latest` tag to appropriate version.  For example `image: nrel/openstudio-server:2.7.0`. 
 
 1. log in to the target machine.
 
@@ -71,6 +68,11 @@ Removing service osserver_worker
 Removing network osserver_default
 ````
 
+### Debugging
+
+ OpenStudio Server is sufficiently extensible as to result in hardware level faults when run on user-managed systems.  These can be extremely difficult to diagnose. Should a workflow which faults on a user-managed systems complete on AWS, hardware & operating configuration limitations may likely be at fault, and may not be supported.
+
+Besides running out of storage space on the device, the following sections aim at providing help on challenges faced by the majority of users. Contributions to this section are welcomed.
 
 ### Resetting the docker environment
 First all self-healing deployments must be stopped by terminating all stacks and services, which will allow exiting swarm mode.
