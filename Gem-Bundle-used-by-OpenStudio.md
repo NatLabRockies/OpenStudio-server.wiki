@@ -2,7 +2,12 @@ OpenStudio Server Release 2.6.2 introduces separation between the gem bundles us
 
 If you need to load a gem that is not included with OpenStudio out of the box, and OpenStudio Server is running in a Docker environment, you can modify the OpenStudio bundle using a using a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Data-Point-Scripts).  
 
-Below is the example code to change a single gem in the OpenStudio Gemfile and re-install the bundle.  The arguments could be passed in via the arguments input in PAT.
+### Prerequisites
+This is a specific application of a [data point initialization script](https://github.com/NREL/OpenStudio-server/wiki/Data-Point-Scripts).  All prerequisites apply.
+
+### Example
+
+Below is sample code that modifies single gem in the OpenStudio Gemfile and re-installs the bundle.  The arguments should be passed in via the arguments input in PAT.
 ````
 #!/usr/bin/env sh
 
