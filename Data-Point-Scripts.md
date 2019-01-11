@@ -1,8 +1,14 @@
-This functionality is available only for Rails environments for which `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio is run via Docker.
+### Prerequisites 
+This is available only for Rails environments for which `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio Server is run via a Docker deployment or AMI.  This functionality is **not** available for local installs which use delayed_jobs for job management. This functionality is handled by the `run_initialization` and `run
+finalization` methods in the Analysis class.  
+
+Scripts are run in a Linux shell.  Leveraging this functionality requires Linux scripting.  
 
 ## Datapoint Initialization & Finalization Scripts
 
-To enable complex workflows for adavanced use cases, data point initialization and finalization scripts exist to provide non-Ruby hooks into the simulation context of OpenStudio Server. These scripts can be defined and uploaded for an analysis using PAT. They function by running inside of the worker container before or after each and every data point (simulation workflow) is executed. These scripts should be written in bash and can run any commands available on the system, including calls to Ruby. They can be provided with arguments as standard `ARGV` inputs.
+To enable complex workflows for advanced use cases, data point initialization and finalization scripts exist to provide non-Ruby hooks into the simulation context of OpenStudio Server. These scripts can be defined and uploaded for an analysis using PAT. They function by running inside of the worker container before or after each and every analysis data point (OpenStudio simulation) is executed. These scripts should be written in bash and can run any commands available on the system, including calls to Ruby. They can be provided with arguments as standard `ARGV` inputs.
+
+A common use of data point initialization scripts is to modify the environment on a worker node prior to running OpenStudio.  If this is your purpose, you probably only want to modify the environment once per data point/simulation rather than before each simulation.  Thus, your initialize script should a check to determine whether this is the first time it has run and exit immediately if not.  The [Example Scripts](#example-scripts) below include an example of this.
 
 ### PAT
 The PAT interface supports upload of up to one each of initialize and finalize bash scripts per data point and per analysis.  It supports an "additional files" upload for any supplementary scripts that are called by initialize.sh 
