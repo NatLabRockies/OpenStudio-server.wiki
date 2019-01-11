@@ -1,4 +1,4 @@
-Release 2.6.2 introduces initialize and finalize scripts for Analyses.  This is available only for Rails environments for which `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio is run via Docker. This functionality is handled by the `run_initialization` and `run
+Release 2.6.2 introduces initialize and finalize scripts for Analyses.  This is available only for Rails environments for which `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio is run via a Docker deployment or AMI.  This functionality is **not** available for local installs which use delayed_jobs for job management. This functionality is handled by the `run_initialization` and `run
 finalization` methods in the Analysis class.
 
 ### Execution Context

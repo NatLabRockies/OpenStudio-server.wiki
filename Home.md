@@ -9,7 +9,7 @@ Support for OpenStudio Server is only available when it is deployed and run acco
 There are three supported ways to run OpenStudio Server:
 1. Locally:  PAT comes bundled with a local OpenStudio Server instance.  This can run small-scale [todo, ry or nick add number] analyses on the machine where PAT is installed.  
 2. Remotely on AWS using an Amazon Machine Image available via a drop down in the PAT UI, or
-3. Remotely on dedicated hardware as a Docker stack. **This option is only recommended for teams that are comfortable using Docker, Linux shell scripting, and the basics of a web application stack.**
+3. Remotely on dedicated hardware as a Docker stack. **This option is only recommended for teams that are comfortable using Docker, Linux shell scripting, and the basics of a web application stack.**  [todo link to documentation]
 
 #### Intended Usage: Scale
 [todo - ry edit]
