@@ -29,4 +29,7 @@ In many cases, changes to core OpenStudio Server code will require a custom Open
 4) Log in to the Jenkins dashboard.  This is restricted to the core development team.  Drill down to OpenStudio-server and your branch.  Click the 'You Ready' box when it looks partially complete and 'Yes' to publish the AMI.
 5) Once the ami is published, it should be appended to the list available on [S3](https://s3.amazonaws.com/openstudio-resources/server/api/v3/amis.json)
 
+## Additional Resources
+Further documentation of the AMI build script can be found in the [deployment readme](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/README.md).
+
 
