@@ -10,7 +10,7 @@ Remote targets are generally grouped into two sets: one's managed externally to 
 
 ## Local
 
-TODO: AP / RY -- content here?
+Currently only use of the local functions of the OpenStudio Meta CLI via PAT are supported. This documentation will be extended to discuss the implementation of that interface at a later date.
 
 ## Remote
 
