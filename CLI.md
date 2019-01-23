@@ -1,4 +1,4 @@
-# Openstudio-server CLI
+# Openstudio Server CLI
 
 Please begin by referring to the [[getting-started|CLI#getting-started]] section of this document, which ensures that the ruby dependencies of the server are installed via openstudio_meta and that all other required programs are installed and updated. The remainder of the wiki is broken down by target type, [[local|CLI#local]] and [[remote|CLI#remote]], with a two finial sections, one devoted to [[analysis jobs|CLI#jobs]] and the one to [[troubleshooting|CLI#troubleshooting]]. 
 
@@ -8,8 +8,9 @@ Remote targets are generally grouped into two sets: one's managed externally to 
 
 ## Getting-Started
 
-
 ## Local
+
+TODO: AP / RY -- content here?
 
 ## Remote
 
@@ -19,7 +20,7 @@ There are two primary CLI commands which control remote OpenStudio-server instan
 
 To test if a remote OpenStudio-Server instance is alive and responding the `start_remote` command only needs the server's DNS. If the server is alive the command will return a 0 exit code and no messages. If the server is not alive, the command will return a 1 exit code and an error message. The command takes the form of `openstudio_meta start_remote TARGET_DNS` where the TARGET_DNS specifies the server to check the status of.
 
-If the target DNS was `http://www.not-a-real.server:8000` then the example would be:
+If the target DNS was `http://www.not-a-real.server:8080` then the example would be:
 
 ```sh
 ruby openstudio_meta start_remote http://www.not-a-real.server:8080
@@ -52,7 +53,7 @@ Both remote commands use the AWS Ruby SDK to instantiate instances of the OpenSt
 5. **Download, Screenshot, and save your Access Key ID and Secret Access Key when creating a IAM
    User. These will never again be available to you.**  
    *When creating an individual IAM user it is recommended that Internet Explorer not be used, as
-   there is a known bug on the page only experienced by IE users.
+   there is a known bug on the page only experienced by IE users.*
 
 Once all five steps have been completed, consider using an [alias]
 (http://docs.aws.amazon.com/IAM/latest/UserGuide/AccountAlias.html) for your user account and log
@@ -79,11 +80,13 @@ This key defines which region the EC2 servers should be started in. Currently, O
 We recommend only setting these values in a single shell / cmd.exe at a time. To do so type the following commands for each environment variable specified above, substituting the correct environment variable key and value.
 
 For UNIX/LINUX users:
+
 ```sh
 export TYPE_ENV_VAR_KEY_HERE=the-environment-variable-value
 ```
 
 For Windows users:
+
 ```cmd
 set TYPE_ENV_VAR_KEY_HERE=the-environment-variable-value
 ```
@@ -132,4 +135,8 @@ As always, check the EC2 console after completing work using AWS to ensure all i
 
 ## Jobs
 
+TODO: AP / RY -- content here?
+
 ## Troubleshooting
+
+TODO: AP / RY -- content here?

@@ -1,9 +1,8 @@
-Release 2.6.2 introduces initialize and finalize scripts for Analyses. If initialize and/or finalize files exist in specified [[project structure|Alanylsis-Scripts#Project-Structure]] as defined below, they will be executed as system calls run by a spawned process with a four hour timeout.
+OpenStudio Server Release 2.6.2 introduced initialize and finalize scripts for analyses. If initialize and/or finalize files exist in the specified [[project structure|Analysis-Scripts#Project-Structure]] as defined below, then they will be executed as system calls run by a spawned process with a four hour timeout.
 
 ### Prerequisites 
-This is available only for Rails environments for which `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio Server is run via a Docker deployment or AMI.  This functionality is **not** available for local installs which use delayed_jobs for job management. This functionality is handled by the `run_initialization` and `run
-finalization` methods in the Analysis class.  
-Scripts are run in a Linux shell.  Leveraging this functionality requires Linux scripting.
+The initialize and finalize scripts are only available for Rails environments where the `Rails.application.config.job_manager == :resque`.  For most users, this means when OpenStudio Server is run via a Docker deployment or on AWS with an AMI.  This functionality is **not** available for local installs which use delayed_jobs for job management. This functionality is handled by the `run_initialization` and `run_finalization` methods in the Analysis class.  
+The scripts are run in a Linux shell. Leveraging this functionality requires Linux scripting.
 
 ### Execution Context
 Analysis initialize and finalize scripts run on the web node as a spawned process.  Relevant code is [here](https://github.com/NREL/OpenStudio-server/blob/develop/server/app/lib/utility/oss.rb#L84).  The PAT project is unpacked to `/mnt/openstudio/analyses/<analysis_id>`.  The scripts have access to the following environment variables:
