@@ -7,7 +7,7 @@ This is a specific application of a [datapoint initialization script](https://gi
 
 ### Example
 
-Below is sample code that modifies single gem in the OpenStudio Gemfile to install from a specified github branch and re-installs the bundle.  The arguments should be passed in via the arguments input in PAT.
+Below is sample code that modifies single gem in the OpenStudio Gemfile to install from a specified github branch and re-installs the bundle.  The arguments should be passed in via the arguments input in PAT.  Please note that this script is intended as a suggestion and the individual user remains responsible for verifying that the script is addressing their specific use.
 
 ```bash
 #!/bin/bash -e
