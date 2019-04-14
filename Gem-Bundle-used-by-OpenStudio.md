@@ -81,14 +81,14 @@ cp $GEMFILE_DIR/Gemfile /var/oscli/
 sed -i -e "s|$OLDGEM.*|$NEWGEM|g" $NEW_GEMFILE
 
 # Pull the wfg from develop because otherwise `require 'openstudio-workflow'` fails
-WFG="gem 'openstudio-workflow'"
-NEWWFG="gem 'openstudio-workflow', github: 'NREL/openstudio-workflow-gem', branch: 'develop'"
-echo "***Additionally,"
-echo "***Replacing gem:"
-echo "$WFG"
-echo "***With gem:"
-echo "$NEWWFG"
-sed -i -e "s|$WFG.*|$NEWWFG|g" $NEW_GEMFILE
+#WFG="gem 'openstudio-workflow'"
+#NEWWFG="gem 'openstudio-workflow', github: 'NREL/openstudio-workflow-gem', branch: 'develop'"
+#echo "***Additionally,"
+#echo "***Replacing gem:"
+#echo "$WFG"
+#echo "***With gem:"
+#echo "$NEWWFG"
+#sed -i -e "s|$WFG.*|$NEWWFG|g" $NEW_GEMFILE
 
 # Show the modified Gemfile contents in the log
 cd $NEW_GEMFILE_DIR
