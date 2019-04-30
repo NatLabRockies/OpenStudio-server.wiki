@@ -7,7 +7,15 @@ This is a specific application of a [datapoint initialization script](https://gi
 
 ### Example
 
-Below is sample code that modifies single gem in the OpenStudio Gemfile to install from a specified github branch and re-installs the bundle.  The arguments should be passed in via the arguments input in PAT.  Please note that this script is intended as a starting point and the individual user remains responsible for verifying that the script is addressing their specific use.
+Below details are for a sample data point initialization script that can be used to re-install a single gem in the OpenStudio Gem Bundle from a specified github branch.  The arguments should be passed in via the arguments input in PAT.  Please note that this script is intended as a starting point and the individual user remains responsible for verifying that the script is addressing their specific use.
+
+#### OpenStudio version >= 2.8.0
+
+Use [set_gem_version.sh](https://github.com/NREL/OpenStudio-server/blob/develop/doc/initialization_scripts/set_gem_version.sh) script.
+
+#### 2.6.2 =< OpenStudio version < 2.8.0
+
+Use code from the example below.
 
 ```bash
 #!/bin/bash -e
@@ -17,7 +25,7 @@ Below is sample code that modifies single gem in the OpenStudio Gemfile to insta
 
 if [[ (-z $1) || (-z $2) || (-z $3) || (-z $4) ]] ; then
     echo "Expecting script to have 4 parameters:"
-    echo "  1: Path to where OpenStudio is installed on the system. Docker: /usr/local/openstudio-x.x.x/Ruby. OSX: /Applications/openstudio-x.x.x/Ruby" 
+    echo "  1: Path to where OpenStudio is installed on the system. Docker: /usr/local/openstudio-2.7.1. OSX: /Applications/openstudio-2.7.0/Ruby" 
     echo "  2: Name of the exiting gem to replace, e.g. openstudio-standards"
     echo "  3: Argument of the new gem GitHub repo, e.g. NREL/openstudio-standards"
     echo "  4: Name of the GitHub branch to install, e.g. master"
@@ -34,7 +42,6 @@ EXISTING_GEM=$2
 NEW_GEM_REPO=$3
 NEW_GEM_BRANCH=$4
 GEMFILEUPDATE=$NEW_GEMFILE_DIR/analysis_$SCRIPT_ANALYSIS_ID.lock
-BUNDLER_VERSION=$(tail -n 1 ${GEMFILE_DIR}/Gemfile.lock | tr -dc '[0-9.]')
 
 # Verify the path of the required files
 if [ ! -d "$GEMFILE_DIR" ]; then
@@ -48,7 +55,7 @@ if [ ! -f "$GEMFILE_PATH" ]; then
 fi
 
 # Making sure the right version of bundler is installed
-gem install bundler -v $BUNDLER_VERSION
+gem install bundler -v 1.14.4
 
 # First check if there is a file that indicates the gem has already been updated.
 # We only need to update the bundle once / worker, not every time a data point is initialized.
@@ -81,14 +88,14 @@ cp $GEMFILE_DIR/Gemfile /var/oscli/
 sed -i -e "s|$OLDGEM.*|$NEWGEM|g" $NEW_GEMFILE
 
 # Pull the wfg from develop because otherwise `require 'openstudio-workflow'` fails
-#WFG="gem 'openstudio-workflow'"
-#NEWWFG="gem 'openstudio-workflow', github: 'NREL/openstudio-workflow-gem', branch: 'develop'"
-#echo "***Additionally,"
-#echo "***Replacing gem:"
-#echo "$WFG"
-#echo "***With gem:"
-#echo "$NEWWFG"
-#sed -i -e "s|$WFG.*|$NEWWFG|g" $NEW_GEMFILE
+WFG="gem 'openstudio-workflow'"
+NEWWFG="gem 'openstudio-workflow', github: 'NREL/openstudio-workflow-gem', branch: 'develop'"
+echo "***Additionally,"
+echo "***Replacing gem:"
+echo "$WFG"
+echo "***With gem:"
+echo "$NEWWFG"
+sed -i -e "s|$WFG.*|$NEWWFG|g" $NEW_GEMFILE
 
 # Show the modified Gemfile contents in the log
 cd $NEW_GEMFILE_DIR
@@ -113,7 +120,7 @@ echo "***Updating the specified gem:"
 if [ -f Gemfile.lock ]; then
   rm Gemfile.lock
 fi
-bundle '_'$BUNDLER_VERSION'_' install --path gems
+bundle _1.14.4_ install --path gems
 
 # Note that the bundle has been updated
 echo >> $GEMFILEUPDATE
