@@ -2,8 +2,7 @@
 
 This document assumes that you have installed the version of the docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template) For details on this process, please refer to the [official docker documentation](https://docs.docker.com/engine/installation/) for your platform.  
 
-Docker-based deployment is only recommended for teams that have general understanding of web application stacks and specific expertise running Docker, debugging Docker Swarm, and administering Linux systems.  The OpenStudio Server team is not able to provide foundational support related to these and will only respond to issues that are specific to OpenStudio Server and reported according to our [Contribution Guide](https://github.com/NREL/OpenStudio-server/blob/develop/CONTRIBUTING.md). 
-
+Docker-based deployment is only recommended for teams that have general understanding of web application stacks and specific expertise running Docker, debugging Docker Swarm, and administering Linux systems.
  
 ### Deploying with Docker Swarm
 OpenStudio Server can be deployed to machines running Docker.
@@ -44,10 +43,10 @@ $ docker service ls
 ID                  NAME                      MODE                REPLICAS            IMAGE                           PORTS
 ubq7vw1ikcuj        osserver_db               replicated          1/1                 mongo:3.4.10                    *:27017->27017/tcp
 i3mw78ht7ao1        osserver_queue            replicated          1/1                 redis:4.0.6                     *:6379->6379/tcp
-fx0cz4rogbdn        osserver_rserve           replicated          0/1                 nrel/openstudio-rserve:latest
-i067gzxmrnde        osserver_web              replicated          0/1                 nrel/openstudio-server:latest   *:80->80/tcp, *:443->443/tcp
-fxt4x9haeamd        osserver_web-background   replicated          0/1                 nrel/openstudio-server:latest
-xbk3bw4iaakc        osserver_worker           replicated          0/1                 nrel/openstudio-server:latest
+fx0cz4rogbdn        osserver_rserve           replicated          1/1                 nrel/openstudio-rserve:latest
+i067gzxmrnde        osserver_web              replicated          1/1                 nrel/openstudio-server:latest   *:80->80/tcp, *:443->443/tcp
+fxt4x9haeamd        osserver_web-background   replicated          1/1                 nrel/openstudio-server:latest
+xbk3bw4iaakc        osserver_worker           replicated          1/1                 nrel/openstudio-server:latest
 ````
 8. Wait until web application is responding on port 80 and then scale workers.  
 ````sh
@@ -69,8 +68,6 @@ Removing network osserver_default
 ````
 
 ### Debugging
-
- OpenStudio Server is sufficiently extensible as to result in hardware level faults when run on user-managed systems.  These can be extremely difficult to diagnose. Should a workflow which faults on a user-managed systems complete on AWS, hardware & operating configuration limitations may likely be at fault, and may not be supported.
 
 Besides running out of storage space on the device, the following sections aim at providing help on challenges faced by the majority of users. Contributions to this section are welcomed.
 
