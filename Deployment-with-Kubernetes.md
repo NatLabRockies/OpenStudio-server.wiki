@@ -1,7 +1,7 @@
 # Deployment with Kubernetes
 
 ## Summary
-With the 3.1 release, cloud-based deployment of OpenStudio Server will be updated to leverage the widely adopted open source tools, Kubernetes and Helm.   **The 3.1 release of OpenStudio Server (OSS), corresponding to the 3.1 release of OpenStudio, will no longer include code to stop and start remote AWS instances.** Applications like the Parametric Analysis Tool (PAT) will still be able to connect to cloud-based OSS instances ("Existing Remote Server" option) but management of these instances will be handled independently via Kubernetes and Helm charts.  The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) repo provides documentation and scripts to facilitate deployment and debugging of OSS on a variety of cloud platforms.
+Cloud-based deployment of OpenStudio Server (OSS) will be updated to leverage the widely adopted open source tools, Kubernetes and Helm.   **The 3.1 release of OSS, corresponding to the 3.1 release of OpenStudio, will no longer include code to stop and start remote AWS instances.** Applications like the Parametric Analysis Tool (PAT) will still be able to connect to cloud-based OSS instances, but management of these instances will be handled independently via Kubernetes and Helm charts.  The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) repo provides documentation and scripts to facilitate deployment and debugging of OSS on a variety of cloud platforms.
 
   
 
@@ -20,7 +20,7 @@ Through OSS version 3.0, cloud-based deployments of OpenStudio Server (OSS) have
 
 If you run OSS via PAT using the "Run Locally" or "Run on Cloud" / "Existing Remote Server" options, your experience will remain unchanged.
 
-If you use the "Run on Cloud" / "Amazon Cloud" options in PAT or deploy to AWS using command line calls to `start_remote` and `stop_remote`, **you will now be expected to manage your own deployment of OSS**. The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) provides resources to support this.  
+If you use the "Run on Cloud" / "Amazon Cloud" option in PAT or deploy to AWS using command line calls to `start_remote` and `stop_remote`, **you will now be expected to manage your own deployment of OSS**. The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) repo provides resources to support this.  
 
 ### Benefits
 
