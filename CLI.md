@@ -14,6 +14,8 @@ Currently only use of the local functions of the OpenStudio Meta CLI via PAT are
 
 ## Remote
 
+*Deprecation Warning: With the 3.1 release, cloud-based deployment of OpenStudio Server will be updated to leverage the widely adopted open source tools, Kubernetes and Helm.  A major benefit of this change will be to provide a deployment pathway for multiple cloud providers, including but not limited to AWS.  Additional details related to this update are available on the [wiki](https://github.com/NREL/OpenStudio-server/wiki/Deployment-with-Kubernetes).  **This 3.0 release is the final release of OpenStudio Server that will include code to start and stop AWS remote instances**.  The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) repo provides documentation and scripts to facilitate deployment and debugging of OSS on a variety of cloud platforms.*
+
 There are two primary CLI commands which control remote OpenStudio-server instances. These are `start_remote` and `stop_remote`. The `start_remote` command can be used to either ensure that an OpenStudio-Server instance is available at a remote URL or create an instance on Amazon Web Service's (AWS's) Elastic Cloud Computing (EC2) infrastructure. The `stop_remote` command only functions on an AWS EC2 instance, sending a termination signal to AWS which stops and kills the server.
 
 ### Non-AWS
