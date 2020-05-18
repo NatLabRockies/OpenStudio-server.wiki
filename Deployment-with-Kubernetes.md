@@ -1,4 +1,4 @@
-# Kubernetes Deployments
+# Deployment with Kubernetes
 
 ## Summary
 With the 3.1 release, cloud-based deployment of OpenStudio Server will be updated to leverage the widely adopted open source tools, Kubernetes and Helm.   **The 3.1 release of OpenStudio Server (OSS), corresponding to the 3.1 release of OpenStudio, will no longer include code to stop and start remote AWS instances.** Applications like the Parametric Analysis Tool (PAT) will still be able to connect to cloud-based OSS instances ("Existing Remote Server" option) but management of these instances will be handled independently via Kubernetes and Helm charts.  The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) repo provides documentation and scripts to facilitate deployment and debugging of OSS on a variety of cloud platforms.
