@@ -1,4 +1,4 @@
-# Deprecation Warning:
+# Deprecation Warning
 With the 3.1 release, cloud-based deployment of OpenStudio Server will be updated to leverage the widely adopted open source tools, Kubernetes and Helm.  A major benefit of this change will be to provide a deployment pathway for multiple cloud providers, including but not limited to AWS.  Additional details related to this update are available on the [wiki](https://github.com/NREL/OpenStudio-server/wiki/Deployment-with-Kubernetes).  **This 3.0 release is the final release of OpenStudio Server that will include code to start and stop AWS remote instances**.  The [openstudio-server-helm](https://github.com/NREL/openstudio-server-helm) repo provides documentation and scripts to facilitate deployment and debugging of OSS on a variety of cloud platforms.
 
 # Prerequisites 
