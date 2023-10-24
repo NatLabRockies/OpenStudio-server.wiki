@@ -10,9 +10,9 @@ Docker-based deployment is only recommended for teams that have general understa
 ### Deploying with Docker Swarm
 OpenStudio Server can be deployed to machines running Docker.
 
-1. Ensure that your target machine is running the versions of Docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template).
+1. Scripts and sample config files for docker swarm setup can be found at [local docker scripts](https://github.com/NREL/OpenStudio-server/tree/develop/local_setup_scripts).
 
-1. Create docker-compose.yml on target machine.  This defines the Docker stack to deploy. These instructions assume the file is present at `$HOME/docker-compose.yml`. The file should be created by copying [docker-compose.aws.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker/deployment/docker-compose.aws.yml) and updating all image names to match [docker-compose.deploy.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker-compose.deploy.yml).  To use a specific version of OpenStudio Server, update the `:latest` tag to appropriate version.  For example `image: nrel/openstudio-server:2.7.0`. 
+1. Modify the docker-compose.yml for the host machine.  This defines the Docker stack to deploy. These instructions assume the file is present at `$HOME/docker-compose.yml`. The file should be created by copying [docker-compose.aws.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker/deployment/docker-compose.aws.yml) and updating all image names to match [docker-compose.deploy.yml](https://github.com/NREL/OpenStudio-server/blob/master/docker-compose.deploy.yml).  To use a specific version of OpenStudio Server, update the `:latest` tag to appropriate version.  For example `image: nrel/openstudio-server:2.7.0`. 
 
 1. log in to the target machine.
 
@@ -44,8 +44,8 @@ Creating service osserver_queue
 ````sh
 $ docker service ls
 ID                  NAME                      MODE                REPLICAS            IMAGE                           PORTS
-ubq7vw1ikcuj        osserver_db               replicated          1/1                 mongo:3.4.10                    *:27017->27017/tcp
-i3mw78ht7ao1        osserver_queue            replicated          1/1                 redis:4.0.6                     *:6379->6379/tcp
+ubq7vw1ikcuj        osserver_db               replicated          1/1                 mongo:6.0.7                    *:27017->27017/tcp
+i3mw78ht7ao1        osserver_queue            replicated          1/1                 redis:6.0.9                    *:6379->6379/tcp
 fx0cz4rogbdn        osserver_rserve           replicated          1/1                 nrel/openstudio-rserve:latest
 i067gzxmrnde        osserver_web              replicated          1/1                 nrel/openstudio-server:latest   *:80->80/tcp, *:443->443/tcp
 fxt4x9haeamd        osserver_web-background   replicated          1/1                 nrel/openstudio-server:latest
