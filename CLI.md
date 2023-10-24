@@ -134,11 +134,3 @@ ruby openstudio_meta stop_remote /path/to/a/directory/example123.json
 ```
 
 As always, check the EC2 console after completing work using AWS to ensure all instances have been terminated.
-
-## Jobs
-
-TODO: AP / RY -- content here?
-
-## Troubleshooting
-
-TODO: AP / RY -- content here?
