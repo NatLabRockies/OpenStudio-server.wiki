@@ -3,7 +3,7 @@ With the 3.1 release, cloud-based deployment of OpenStudio Server will be update
 
 # Prerequisites 
 
-This document assumes that you have installed the version of the docker client and server indicated in the [Packer template.](https://github.com/NREL/OpenStudio-server/blob/develop/docker/deployment/user_variables.json.template) For details on this process, please refer to the [official docker documentation](https://docs.docker.com/engine/installation/) for your platform.  
+This document assumes that you have installed docker for your platform.  
 
 Docker-based deployment is only recommended for teams that have general understanding of web application stacks and specific expertise running Docker, debugging Docker Swarm, and administering Linux systems.
  
